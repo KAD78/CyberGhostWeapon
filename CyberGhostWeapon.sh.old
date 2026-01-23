@@ -1,0 +1,105 @@
+#!/bin/bash
+clear
+echo -e "\e[4;31m CyberGhost !!! \e[0m"
+echo -e "\e[1;34m Presents \e[0m"
+echo -e "\e[1;32m CyberGhostWeapon +253 🇩🇯 \e[0m"
+echo "Press Enter To Continue"
+read a1
+
+# Vérifier venv et activer
+if [[ -d "venv" ]]; then
+    source venv/bin/activate
+    echo "✅ Environnement virtuel activé"
+fi
+
+if [[ -s update.speedx ]];then
+    echo "✅ All Requirements Found...."
+else
+    echo '📦 Installing Requirements....'
+    apt update
+    apt install figlet toilet python3 curl git -y
+    apt install python3-pip python3-venv -y
+    python3 -m venv venv
+    source venv/bin/activate
+    pip install --upgrade pip
+    pip install requests colorama
+    echo "✅ Requirements Installed!"
+    echo "Press Enter To Continue..."
+    read upd
+    echo This Script Was Made By CyberGhost >update.speedx
+fi
+
+while :
+do
+    rm *.xxx >/dev/null 2>&1
+    clear
+    echo -e "\e[1;31m"
+    figlet CyberGhostWeapon
+    echo -e "\e[1;34m Created By \e[1;32mCyberGhost 🇩🇯\e[0m"
+    echo -e "\e[4;34m Djibouti Edition +253 \e[0m"
+    echo " "
+    echo -e "\e[1;33m🇩🇯 CODE PAYS : +253 (8 chiffres)\e[0m"
+    echo -e "\e[1;33m🇮🇳 CODE PAYS : +91 (10 chiffres)\e[0m"
+    echo " "
+    echo "Press 1 ➤ SMS Bomber"
+    echo "Press 2 ➤ Call Bomber" 
+    echo "Press 3 ➤ Update"
+    echo "Press 4 ➤ Features"
+    echo "Press 5 ➤ Exit"
+    read ch
+    
+    if [ $ch -eq 1 ];then
+        clear
+        echo -e "\e[1;32m🇩🇯 SMS Bomber +253\e[0m"
+        echo "Numéro (ex: 77636318) : "
+        read number
+        echo "Messages à envoyer (max 500) : "
+        read count
+        echo "Délai (secondes, reco 10) : "
+        read delay
+        echo -e "\e[1;32m🚀 Démarrage...\e[0m"
+        python3 bomber.py $number $count $delay sms
+        read
+        
+    elif [ $ch -eq 2 ];then
+        clear
+        echo -e "\e[1;32m📞 Call Bomber +253\e[0m"
+        echo "Numéro (ex: 77636318) : "
+        read number
+        echo "Appels (max 15) : "
+        read count
+        echo "Délai (secondes, reco 10) : "
+        read delay
+        echo -e "\e[1;32m📞 Démarrage...\e[0m"
+        python3 bomber.py $number $count $delay call
+        read
+        
+    elif [ $ch -eq 3 ];then
+        clear
+        apt install git -y
+        echo -e "\e[1;34m🔄 Mise à jour...\e[0m"
+        git pull
+        echo -e "\e[1;32m✅ Mis à jour !\e[0m"
+        read
+        
+    elif [ $ch -eq 4 ];then
+        clear
+        echo -e "\e[1;33m✨ FONCTIONNALITÉS :\e[0m"
+        echo "  ✅ SMS Bombing +253 🇩🇯"
+        echo "  ✅ Call Bombing +253 🇩🇯" 
+        echo "  ✅ Support +91 🇮🇳"
+        echo "  ✅ Environnement virtuel"
+        echo "  ✅ Mise à jour automatique"
+        echo "⚠️  UNIQUEMENT pour tests éducatifs"
+        read
+        
+    elif [ $ch -eq 5 ];then
+        clear
+        echo -e "\e[1;32m👋 Au revoir !\e[0m"
+        exit 0
+        
+    else
+        echo -e "\e[4;31m❌ Choix invalide !\e[0m"
+        sleep 2
+    fi
+done
