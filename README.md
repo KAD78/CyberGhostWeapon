@@ -1,2 +1,2 @@
 # CyberGhostWeapon
-🚀 SMS/Call Bomber +253 🇩🇯 +91 🇮🇳 - Pro Edition
+🚀 SMS/Call Bomber +91 - Pro Edition
